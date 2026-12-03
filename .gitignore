@@ -8,3 +8,4 @@ portal/data/*.db-wal
 portal/data/*.sqlite*
 coverage/
 .DS_Store
+# © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.

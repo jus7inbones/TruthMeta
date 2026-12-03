@@ -22,3 +22,4 @@ CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY,case_id TEXT NOT NULL,ti
 CREATE TABLE IF NOT EXISTS appeals(id TEXT PRIMARY KEY,case_id TEXT NOT NULL,status TEXT NOT NULL,reason TEXT,requested_correction TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,review_json TEXT);
 CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,case_id TEXT,status TEXT NOT NULL,source_url TEXT,recipient TEXT,correction TEXT,report_text TEXT,delivery_channel TEXT,submitted_by TEXT NOT NULL,created_at TEXT NOT NULL,sent_at TEXT,ack_at TEXT,response_text TEXT,closed_at TEXT);
 CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,timestamp TEXT NOT NULL,action TEXT NOT NULL,user_id TEXT,payload_json TEXT,previous_hash TEXT,hash TEXT NOT NULL);`);
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
