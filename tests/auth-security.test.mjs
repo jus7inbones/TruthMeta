@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hashPassword, verifyPassword, isLegacyPasswordHash, LoginRateLimiter } from "../portal/security.mjs";
 import { scryptSync } from "node:crypto";
+import { hashPassword, verifyPassword, isLegacyPasswordHash, LoginRateLimiter, isAllowedOrigin, validateAllowedOrigins } from "../portal/security.mjs";
 
 test("new password hashes use unique random salts and verify safely", async () => {
   const a = await hashPassword("correct horse battery staple");
@@ -34,6 +34,20 @@ test("successful login clears a limiter bucket", () => {
   const limiter = new LoginRateLimiter({ limit: 2, windowMs: 10000, lockMs: 5000 });
   limiter.fail("ip|account"); limiter.clear("ip|account");
   assert.equal(limiter.check("ip|account").allowed, true);
+});
+
+test("CORS accepts only the exact configured extension origin", () => {
+  const id = "abcdefghijklmnopabcdefghijklmnop";
+  const origin = "chrome-extension://" + id;
+  const allowed = new Set([origin]);
+  assert.equal(isAllowedOrigin(origin, "127.0.0.1:8787", allowed), true);
+  assert.equal(isAllowedOrigin("chrome-extension://ponmlkjihgfedcbaponmlkjihgfedcba", "127.0.0.1:8787", allowed), false);
+  assert.equal(isAllowedOrigin("https://evil.example", "127.0.0.1:8787", allowed), false);
+  assert.equal(isAllowedOrigin("http://127.0.0.1:8787", "127.0.0.1:8787", allowed), true);
+});
+
+test("CORS rejects malformed Chrome extension IDs", () => {
+  assert.throws(() => validateAllowedOrigins(new Set(["chrome-extension://NOT_AN_EXTENSION_ID"])), /invalid_chrome_extension_id/);
 });
 
 // © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
