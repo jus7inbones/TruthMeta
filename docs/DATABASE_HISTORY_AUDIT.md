@@ -38,10 +38,10 @@ Do this only after backing up the repository and coordinating a maintenance wind
 git clone --mirror https://github.com/jus7inbones/TruthMeta.git TruthMeta-history-cleanup.git
 cd TruthMeta-history-cleanup.git
 git bundle create ../TruthMeta-pre-filter.bundle --all
-git filter-repo --force \\
-  --path portal/data/metatruth.db \\
-  --path portal/data/metatruth.db-wal \\
-  --path portal/data/metatruth.db-shm \\
+git filter-repo --force \
+  --path portal/data/metatruth.db \
+  --path portal/data/metatruth.db-wal \
+  --path portal/data/metatruth.db-shm \
   --invert-paths
 git remote add origin https://github.com/jus7inbones/TruthMeta.git
 git push --force --mirror origin
