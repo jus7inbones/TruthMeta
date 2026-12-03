@@ -1,17 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "MetaTruth \u2014 Bones & Remedy",
-  "version": "0.10.0",
-  "description": "MetaTruth v0.10.0-alpha \u2014 SQLite portal, case timeline, appeals/report lifecycle.",
+  "name": "MetaTruth — Bones & Remedy",
+  "version": "0.11.0",
+  "description": "MetaTruth explicit, user-clicked evidence capture and case review.",
   "permissions": [
     "activeTab",
-    "clipboardWrite",
     "scripting",
-    "storage",
-    "tabs"
-  ],
-  "host_permissions": [
-    "<all_urls>"
+    "storage"
   ],
   "action": {
     "default_title": "MetaTruth",
@@ -20,12 +15,6 @@
   "background": {
     "service_worker": "service-worker.js"
   },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ],
-  "options_page": "admin.html"
+  "options_page": "admin.html",
+  "x-barebones-copyright": "© 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners."
 }
