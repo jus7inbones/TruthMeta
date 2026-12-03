@@ -15,5 +15,9 @@
   "background": {
     "service_worker": "service-worker.js"
   },
-  "options_page": "admin.html"
+  "options_page": "admin.html",
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ]
 }
