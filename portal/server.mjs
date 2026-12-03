@@ -36,7 +36,7 @@ http.createServer((q,r)=>{(async()=>{
   if(r._cors===null)return send(r,403,{error:"origin_not_allowed"});
   if(q.method==="OPTIONS")return send(r,204,"","text/plain");
   const u=new URL(q.url,`http://${q.headers.host||"localhost"}`);
-  if(u.pathname==="/api/health")return send(r,200,{ok:true,version:"0.10.0-alpha",database:"sqlite"});
+  if(u.pathname==="/api/health")return send(r,200,{ok:true,version:"0.11.0-alpha",database:"sqlite"});
   
   if(u.pathname==="/api/auth/login"&&q.method==="POST"){
     const b=await body(q),normalizedEmail=String(b.email||"").trim().toLowerCase().slice(0,254),ip=String(q.socket.remoteAddress||"unknown").slice(0,128);
@@ -74,7 +74,7 @@ http.createServer((q,r)=>{(async()=>{
   
   if(u.pathname==="/api/users"&&q.method==="POST"){
     if(!can(usr,"admin"))return send(r,403,{error:"admin_role_required"});
-    const b=await body(q);if(!b.email||!b.password||!b.role)return send(r,400,{error:"missing_fields"});
+    const b=await body(q);if(!b.email||!b.password||!b.role)return send(r,400,{error:"missing_fields"});if(String(b.password).length<16)return send(r,400,{error:"password_must_be_at_least_16_characters"});
     if(!roles[b.role])return send(r,400,{error:"invalid_role"});
     const existing=db.prepare("SELECT id FROM users WHERE lower(email)=lower(?)").get(b.email);if(existing)return send(r,409,{error:"email_already_exists"});
     const newUser={id:id("usr"),email:b.email,password_hash:await hashPassword(b.password),role:b.role,name:b.name||b.email.split("@")[0],active:1,created_at:now()};
@@ -86,5 +86,7 @@ http.createServer((q,r)=>{(async()=>{
   if(file!==publicDir&&!file.startsWith(publicDir+path.sep))return send(r,403,{error:"forbidden"});
   if(!fs.existsSync(file)||fs.statSync(file).isDirectory())return send(r,404,{error:"not_found"});
   r.writeHead(200,{...(r._cors||{}),"X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Type":mime[path.extname(file).toLowerCase()]||"application/octet-stream"});fs.createReadStream(file).pipe(r)
-})().catch(err=>{console.error("Request error:",err.message);if(!r.headersSent)send(r,err.message==="request_body_too_large"?413:400,{error:err.message==="request_body_too_large"?"request_body_too_large":"invalid_request"})});}).listen(port,bind,()=>console.log(`MetaTruth v0.10.0-alpha http://${bind}:${port}`));
+})().catch(err=>{console.error("Request error:",err.message);if(!r.headersSent)send(r,err.message==="request_body_too_large"?413:400,{error:err.message==="request_body_too_large"?"request_body_too_large":"invalid_request"})});}).listen(port,bind,()=>console.log(`MetaTruth v0.11.0-alpha http://${bind}:${port}`));
+
+
 // © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
