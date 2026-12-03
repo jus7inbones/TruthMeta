@@ -30,3 +30,4 @@ chrome.runtime.onMessage.addListener((m,sender,reply)=>{
 })().catch(e=>reply({error:String(e)}));
 return true;
 });
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
