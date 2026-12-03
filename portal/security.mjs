@@ -45,7 +45,7 @@ export function validateAllowedOrigins(origins) {
     try { parsed = new URL(origin); } catch { throw new Error("invalid_allowed_origin"); }
     if (!["http:", "https:", "chrome-extension:"].includes(parsed.protocol)) throw new Error("unsupported_allowed_origin_protocol");
     if (parsed.protocol === "chrome-extension:" && !/^[a-p]{32}$/.test(parsed.hostname)) throw new Error("invalid_chrome_extension_id");
-    if (parsed.protocol === "chrome-extension:" && parsed.pathname !== "" && parsed.pathname !== "/") throw new Error("invalid_chrome_extension_origin");
+    if (parsed.protocol === "chrome-extension:" && parsed.pathname !== "" || parsed.search !== "" || parsed.hash !== "" || parsed.port !== "" || parsed.username !== "" || parsed.password !== "") throw new Error("invalid_chrome_extension_origin");
   }
   return origins;
 }
@@ -79,6 +79,6 @@ export class LoginRateLimiter {
   }
 }
 
-// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
+
 
 // © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
