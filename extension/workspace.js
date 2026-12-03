@@ -18,13 +18,6 @@ $("#newCase").onclick=async()=>{
   const c=await MetaPortalAPI.createCase({title,query:title,priority:"medium",caseType:"general"});
   activeCaseId=c.id; await MetaPortalAPI.setActiveCase(c.id); await refresh();
 };
-$("#capturePage").onclick=async()=>{
-  if(!activeCaseId)return alert("Create or select a case first.");
-  const [tab]=await chrome.tabs.query({active:true,currentWindow:true}); if(!tab?.id)return;
-  const [{result}]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>({sourceUrl:location.href,title:document.title,excerpt:(document.body?.innerText||"").replace(/\s+/g," ").trim().slice(0,4000),capturedAt:new Date().toISOString()})});
-  const data=new TextEncoder().encode(JSON.stringify(result));const dg=await crypto.subtle.digest("SHA-256",data);const hash=[...new Uint8Array(dg)].map(x=>x.toString(16).padStart(2,"0")).join("");
-  await MetaPortalAPI.addEvidence(activeCaseId,{...result,contentHash:hash,status:"UNREVIEWED",retrieval:"explicit-user-capture"});
-  alert("Evidence captured and linked.");
-  await refresh();
-};
+
 refresh();
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
