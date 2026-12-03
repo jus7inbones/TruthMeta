@@ -4,7 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {db} from "./db.mjs";
-import {hashPassword,verifyPassword,isLegacyPasswordHash,LoginRateLimiter} from "./security.mjs";
+import {hashPassword,verifyPassword,isLegacyPasswordHash,LoginRateLimiter,isAllowedOrigin,validateAllowedOrigins} from "./security.mjs";
 
 const __dirname=path.dirname(fileURLToPath(import.meta.url)),publicDir=__dirname,port=Number(process.env.PORT||8787),bind=process.env.BIND||"127.0.0.1";
 const email=process.env.METATRUTH_ADMIN_EMAIL,pass=process.env.METATRUTH_ADMIN_PASSWORD;
@@ -15,7 +15,8 @@ const loginLimiter=new LoginRateLimiter({limit:5,windowMs:15*60_000,lockMs:15*60
 const sha=s=>crypto.createHash("sha256").update(String(s)).digest("hex");
 const now=()=>new Date().toISOString();
 const allowedOrigins=new Set((process.env.METATRUTH_ALLOWED_ORIGINS||"").split(",").map(s=>s.trim()).filter(Boolean));
-const corsFor=q=>{const origin=q.headers.origin;if(!origin)return {};let sameOrigin=false;try{const parsed=new URL(origin);sameOrigin=(parsed.protocol==="http:"||parsed.protocol==="https:")&&parsed.host===q.headers.host}catch{};if(allowedOrigins.has(origin)||sameOrigin)return {"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET,POST,PATCH,DELETE,OPTIONS"};return null;};
+validateAllowedOrigins(allowedOrigins);
+const corsFor=q=>{const origin=q.headers.origin;if(!isAllowedOrigin(origin,q.headers.host,allowedOrigins))return null;if(!origin)return {};return {"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET,POST,PATCH,DELETE,OPTIONS"};};
 
 
 function send(r,s,b,t="application/json; charset=utf-8",extra={}){r.writeHead(s,{...(r._cors||{}),...extra,"X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Type":t});r.end(typeof b==="string"?b:JSON.stringify(b))}
@@ -86,3 +87,4 @@ http.createServer((q,r)=>{(async()=>{
   if(!fs.existsSync(file)||fs.statSync(file).isDirectory())return send(r,404,{error:"not_found"});
   r.writeHead(200,{...(r._cors||{}),"X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Type":mime[path.extname(file).toLowerCase()]||"application/octet-stream"});fs.createReadStream(file).pipe(r)
 })().catch(err=>{console.error("Request error:",err.message);if(!r.headersSent)send(r,err.message==="request_body_too_large"?413:400,{error:err.message==="request_body_too_large"?"request_body_too_large":"invalid_request"})});}).listen(port,bind,()=>console.log(`MetaTruth v0.10.0-alpha http://${bind}:${port}`));
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
