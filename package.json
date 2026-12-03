@@ -1,10 +1,16 @@
 {
   "name": "TruthMeta",
-  "version": "1.0.0",
-  "description": "",
+  "version": "0.11.0",
+  "description": "MetaTruth evidence capture and review portal. © 2026 BareBones Projects.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.mjs",
+    "test:release": "python3 test_release.py .",
+    "check": "npm test && npm run test:release"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "x-copyright": "© 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners."
 }

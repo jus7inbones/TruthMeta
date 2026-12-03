@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+<title id="title">MetaTruth — Bones investigates. Remedy reviews.</title>
+<desc id="desc">A dark forensic interface banner with a shield, evidence network, and cyan and lime technical accents.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030a12"/><stop offset=".55" stop-color="#071a28"/><stop offset="1" stop-color="#02060b"/></linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dfff00"/><stop offset="1" stop-color="#9eff00"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0ce8ff"/><stop offset="1" stop-color="#087aab"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#0d607c" stroke-opacity=".25" stroke-width="1"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="620" fill="url(#bg)"/><rect width="1600" height="620" fill="url(#grid)"/>
+<g fill="none" stroke="#08c8ef" stroke-opacity=".48"><path d="M0 130H330L410 75H650M950 75H1190L1260 130H1600M0 520H1600"/><path d="M40 170H260M1340 170H1560M40 560H1560"/></g>
+<g transform="translate(800 185)" filter="url(#glow)">
+ <path d="M0-125 110-78V20C110 94 54 145 0 174-54 145-110 94-110 20V-78Z" fill="#07111a" stroke="url(#lime)" stroke-width="8"/>
+ <path d="M0-102 88-64V18C88 78 42 117 0 141-42 117-88 78-88 18V-64Z" fill="#0a1a25" stroke="#d7e3eb" stroke-width="2"/>
+ <path d="M-52-12H52M0-52V63M-44-40 0-58 44-40" stroke="#e7f0f5" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-68-34  -95 18H-41Z M68-34 95 18H41Z" fill="none" stroke="#e7f0f5" stroke-width="4"/>
+ <path d="M-42 18Q-68 42-95 18M42 18Q68 42 95 18M-14 64H14" fill="none" stroke="#e7f0f5" stroke-width="4"/>
+</g>
+<g font-family="JetBrains Mono,Consolas,monospace">
+ <text x="72" y="70" fill="#dfff00" font-size="20" letter-spacing="4">// TRUTHMETA / INVESTIGATION SYSTEM</text>
+ <text x="1528" y="70" text-anchor="end" fill="#0ce8ff" font-size="16" letter-spacing="3">EVIDENCE // REVIEW // ACCOUNTABILITY</text>
+ <text x="800" y="390" text-anchor="middle" font-size="92" font-weight="800" letter-spacing="7"><tspan fill="#dce7ed">META</tspan><tspan fill="#dfff00">TRUTH</tspan></text>
+ <path d="M250 415H1350" stroke="url(#lime)" stroke-width="3"/>
+ <text x="800" y="465" text-anchor="middle" fill="#dce7ed" font-size="23" letter-spacing="4">BONES INVESTIGATES. REMEDY REVIEWS. EVIDENCE PREVAILS.</text>
+ <g fill="#0ce8ff" font-size="17" letter-spacing="2" text-anchor="middle">
+  <text x="300" y="545">INVESTIGATE</text><text x="500" y="545">EVIDENCE</text><text x="700" y="545">REVIEW</text><text x="900" y="545">REPORT</text><text x="1100" y="545">APPEAL</text><text x="1300" y="545">AUDIT</text>
+ </g>
+ <g fill="none" stroke="#0ce8ff" stroke-width="2"><path d="M300 510l-25-15v-30l25-15 25 15v30zM500 510l-25-15v-30l25-15 25 15v30zM700 510l-25-15v-30l25-15 25 15v30zM900 510l-25-15v-30l25-15 25 15v30zM1100 510l-25-15v-30l25-15 25 15v30zM1300 510l-25-15v-30l25-15 25 15v30z"/></g>
+ <text x="72" y="595" fill="#8fa4b1" font-size="15">META TRUTH // 0.11.0-ALPHA</text>
+ <text x="1528" y="595" text-anchor="end" fill="#8fa4b1" font-size="15">© 2026 BAREBONES PROJECTS</text>
+</g>
+<!-- © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners. -->
+</svg>
