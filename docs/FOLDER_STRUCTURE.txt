@@ -74,7 +74,6 @@ Notes:
 - SQLite data files are runtime-only and ignored by Git.
 - Update this file and each folder's alt-productions-*.md when a PR changes the default branch structure.
 - Current source download: https://github.com/jus7inbones/TruthMeta/archive/refs/heads/main.zip
-- Development preview: https://github.com/jus7inbones/TruthMeta/archive/refs/heads/docs/phase-02-completion-audit.zip
 - Packaged ZIPs are published as artifacts by .github/workflows/ci.yml after a successful workflow run.
 
 © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
