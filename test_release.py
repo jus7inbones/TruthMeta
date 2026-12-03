@@ -27,8 +27,8 @@ assert "executeScript" not in (ext / "workspace.js").read_text(), "Capture injec
 
 for html in ext.glob("*.html"):
     s = html.read_text()
-    assert not re.search(r'onclick\\s*=', s, re.I), f"Inline onclick found in {html.name}"
-    for match in re.finditer(r'<script\\b(?![^>]*\\bsrc=)[^>]*>', s, re.I):
+    assert not re.search(r'onclick\s*=', s, re.I), f"Inline onclick found in {html.name}"
+    for match in re.finditer(r'<script\b(?![^>]*\bsrc=)[^>]*>', s, re.I):
         raise AssertionError(f"Inline <script> tag found in {html.name}")
 
 for js in ext.glob("*.js"):
