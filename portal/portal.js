@@ -63,3 +63,4 @@ $("#newCaseBtn").onclick=()=>modal("Create Case",`<label>Title / claim</label><i
 $("#newUserBtn").onclick=()=>modal("Add User",`<label>Name</label><input id=uname><label>Email</label><input id=uEmail><label>Password</label><input id=uPassword type=password><label>Role</label><select id=uRole><option>viewer</option><option>reporter</option><option>auditor</option><option>investigator</option><option>judge</option><option>admin</option></select>`,async()=>api("/api/users",{method:"POST",body:JSON.stringify({name:$("#uName").value,email:$("#uEmail").value,password:$("#uPassword").value,role:$("#uRole").value})}));
 
 boot();
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
