@@ -30,6 +30,25 @@ The database, WAL, and SHM artifacts are no longer present in the current `main`
 5. Coordinate the rewrite with anyone who cloned the repository. Existing clones and forks may retain old blobs.
 6. Keep live SQLite files, WAL files, SHM files, backups, and exports outside the Git working tree.
 
+## Suggested history cleanup procedure
+
+Do this only after backing up the repository and coordinating a maintenance window. This operation rewrites commit IDs across all branches and tags:
+
+```bash
+git clone --mirror https://github.com/jus7inbones/TruthMeta.git TruthMeta-history-cleanup.git
+cd TruthMeta-history-cleanup.git
+git bundle create ../TruthMeta-pre-filter.bundle --all
+git filter-repo --force \\
+  --path portal/data/metatruth.db \\
+  --path portal/data/metatruth.db-wal \\
+  --path portal/data/metatruth.db-shm \\
+  --invert-paths
+git remote add origin https://github.com/jus7inbones/TruthMeta.git
+git push --force --mirror origin
+```
+
+After rewriting, verify all refs and confirm the three paths no longer appear in any reachable commit. Collaborators must reclone or carefully reset their local branches. A force-push is intentionally not performed by this phase.
+
 ## Why history was not rewritten automatically
 History rewriting changes commit IDs and can disrupt collaborators, open pull requests, releases, and forks. This phase records the exposure and remediation plan but does not force-push rewritten history without an owner-approved maintenance window.
 
