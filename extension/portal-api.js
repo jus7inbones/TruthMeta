@@ -22,3 +22,4 @@ const MetaPortalAPI = (() => {
     getActiveCase:async()=>{const c=await cfg();return c.activeCaseId || "";}
   };
 })();
+// © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
