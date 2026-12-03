@@ -1,0 +1,58 @@
+name: MetaTruth CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run static release checks
+        run: npm run test:release
+
+      - name: Syntax and manifest validation
+        run: |
+          node --check portal/server.mjs
+          node --check portal/security.mjs
+          node --check extension/popup.js
+          node --check extension/workspace.js
+          python -m json.tool extension/manifest.json > /dev/null
+
+      - name: Package extension and portal
+        run: |
+          mkdir -p dist
+          zip -r dist/metatruth-extension-0.11.0-alpha.zip extension
+          zip -r dist/metatruth-portal-0.11.0-alpha.zip portal README.md docs
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: metatruth-0.11.0-alpha
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+# © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
