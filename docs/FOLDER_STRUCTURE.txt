@@ -1,0 +1,71 @@
+TruthMeta repository folder map
+Current branch: security/phase-02-auth-capture-docs
+Current version: 0.11.0-alpha
+
+/
+  .env.example                    Local configuration template; no real secrets.
+  .gitignore                      Excludes runtime databases, secrets, dependencies, and build output.
+  README.md                       Product overview, quick start, security model, current build link.
+  index.js                        Legacy root entry point; inspect before changing startup behavior.
+  package.json                    Node engine and test scripts.
+  test_release.py                 Static Chrome extension release checks.
+  alt-productions-root.md         Root file index and maintenance instructions.
+
+  assets/
+    metatruth-title.svg           Custom vector banner used by README and docs.
+    alt-productions-assets.md     Asset folder index and editing notes.
+
+  docs/
+    DATABASE_HISTORY_AUDIT.md     Review of previously committed SQLite artifacts and history cleanup.
+    FOLDER_STRUCTURE.txt          Human-readable repository structure and file purposes.
+    RELEASE_PLAN.md                Phased release checklist and acceptance gates.
+    SECURITY_RELEASE_NOTES.md     Security changes and remaining release blockers.
+    alt-productions-docs.md       Documentation folder index and maintenance instructions.
+
+  extension/
+    admin.html                    Remedy/admin extension page.
+    admin.js                      Admin view behavior and local audit display.
+    claim-comparison.js           Claim comparison helper.
+    evidence-normalizer.js         Evidence normalization helper.
+    manifest.json                 Manifest V3 permissions and local portal host access.
+    popup.html                    Toolbar popup and explicit capture action.
+    popup.js                      User-click capture and popup navigation.
+    portal-api.js                 Local portal API client.
+    service-worker.js             Extension background state and audit event handling.
+    source-scoring.js              Source scoring helper.
+    theme.css                     Extension UI theme.
+    workspace.html                Investigator workspace UI.
+    workspace.js                  Workspace and case selection behavior.
+    alt-productions-extension.md  Extension folder index and editing notes.
+
+  portal/
+    db.mjs                        SQLite connection and schema initialization.
+    index.html                    Portal landing page.
+    portal.css                    Portal visual styling.
+    portal.js                     Portal frontend behavior.
+    security.mjs                  Password, rate-limit, and CORS security primitives.
+    server.js                     Legacy server entry point; inspect before changing startup behavior.
+    server.mjs                    Active Node HTTP API and portal server.
+    data/
+      alt-productions-data.md     Explains runtime database storage and why DB files are not committed.
+    alt-productions-portal.md     Portal folder index and editing notes.
+
+  skills/
+    README.md                     Curated skill registry and project-specific agent conventions.
+    alt-productions-skills.md     Skill folder index and maintenance instructions.
+
+  src/
+    bearMark-G6J3B9.png           Supplied brand/source image asset.
+    alt-productions-src.md        Source asset folder index.
+
+  tests/
+    auth-security.test.mjs        Password, migration, rate-limit, and CORS policy tests.
+    alt-productions-tests.md      Test folder index and how to run/update tests.
+
+Notes:
+- SQLite data files are runtime-only and ignored by Git.
+- Update this file and each folder's alt-productions-*.md when a PR changes the default branch structure.
+- Current build download: https://github.com/jus7inbones/TruthMeta/archive/refs/heads/security/phase-02-auth-capture-docs.zip
+- The link is a source archive, not a signed or store-ready extension package.
+
+© 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
