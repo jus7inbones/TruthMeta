@@ -14,6 +14,8 @@ This folder records agent skills and project conventions relevant to MetaTruth. 
 - skills://plugins/agent-skills/shipping-and-launch — release gates and rollback planning.
 
 ## BareBones / Master Coder workflow
+
+Project-authored profiles: [MASTER-CODER.md](MASTER-CODER.md) and [JUSTINBONES.md](JUSTINBONES.md).
 - skills://plugins/barebones-openai-skills/deliver-and-verify — carry code changes through real-surface verification.
 - skills://plugins/barebones-openai-skills/durable-test-collateral — preserve regression tests with deliverables.
 - skills://plugins/barebones-openai-skills/browser-app-delivery — runnable browser application handoff.

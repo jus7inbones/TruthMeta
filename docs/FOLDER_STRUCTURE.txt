@@ -1,15 +1,21 @@
 TruthMeta repository folder map
-Current branch: security/phase-02-auth-capture-docs
+Current branch: docs/phase-02-completion-audit
 Current version: 0.11.0-alpha
 
 /
   .env.example                    Local configuration template; no real secrets.
   .gitignore                      Excludes runtime databases, secrets, dependencies, and build output.
-  README.md                       Product overview, quick start, security model, current build link.
+  README.md                       Product overview, quick start, security model, and build links.
   index.js                        Legacy root entry point; inspect before changing startup behavior.
   package.json                    Node engine and test scripts.
   test_release.py                 Static Chrome extension release checks.
   alt-productions-root.md         Root file index and maintenance instructions.
+
+  .github/
+    alt-productions-github.md     Automation folder index.
+    workflows/
+      ci.yml                      Runs tests, syntax checks, and creates extension/portal ZIP artifacts.
+      alt-productions-workflows.md Workflow folder index.
 
   assets/
     metatruth-title.svg           Custom vector banner used by README and docs.
@@ -18,7 +24,7 @@ Current version: 0.11.0-alpha
   docs/
     DATABASE_HISTORY_AUDIT.md     Review of previously committed SQLite artifacts and history cleanup.
     FOLDER_STRUCTURE.txt          Human-readable repository structure and file purposes.
-    RELEASE_PLAN.md                Phased release checklist and acceptance gates.
+    RELEASE_PLAN.md               Phased release checklist and acceptance gates.
     SECURITY_RELEASE_NOTES.md     Security changes and remaining release blockers.
     alt-productions-docs.md       Documentation folder index and maintenance instructions.
 
@@ -52,6 +58,8 @@ Current version: 0.11.0-alpha
 
   skills/
     README.md                     Curated skill registry and project-specific agent conventions.
+    MASTER-CODER.md                Project-authored engineering skill profile.
+    JUSTINBONES.md                 Project-authored product/brand skill profile.
     alt-productions-skills.md     Skill folder index and maintenance instructions.
 
   src/
@@ -65,7 +73,7 @@ Current version: 0.11.0-alpha
 Notes:
 - SQLite data files are runtime-only and ignored by Git.
 - Update this file and each folder's alt-productions-*.md when a PR changes the default branch structure.
-- Current build download: https://github.com/jus7inbones/TruthMeta/archive/refs/heads/security/phase-02-auth-capture-docs.zip
-- The link is a source archive, not a signed or store-ready extension package.
+- Current source download: https://github.com/jus7inbones/TruthMeta/archive/refs/heads/main.zip
+- Packaged ZIPs are published as artifacts by .github/workflows/ci.yml after a successful workflow run.
 
 © 2026 BareBones Projects. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.
